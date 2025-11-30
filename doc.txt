@@ -1,0 +1,5 @@
+29/11/2025 - Hanoi, VN:
+- initialized the menu.py class
+- doesnt have transfer fucntion yet (also log in)
+- need to add checking existed account feature
+- will add email validation

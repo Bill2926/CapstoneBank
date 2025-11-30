@@ -1,0 +1,38 @@
+Core Classes & Their Responsibilities
+1. Customer Class
+
+Attributes: customer_id, name, email, phone, address
+Methods: update info, display customer details
+
+2. Account Class
+
+Attributes: account_number, customer (Customer object), balance, account_type (savings/checking), creation_date
+Methods: deposit, withdraw, get_balance, display account info
+
+3. Transaction Class
+
+Attributes: transaction_id, account_number, type (deposit/withdraw/transfer), amount, date, description
+Methods: display transaction details
+
+4. Bank Class (The main manager)
+
+Attributes: customers list, accounts list, transactions list
+Methods:
+
+create_customer
+create_account
+find_customer/account
+perform_deposit/withdraw
+transfer_money
+get_account_statement
+get_all_accounts_for_customer
+
+
+
+5. Storage Class
+
+Methods:
+
+save_data (convert objects to JSON and save)
+load_data (read JSON and recreate objects)
+backup_data (optional safety feature)
