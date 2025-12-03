@@ -27,10 +27,13 @@ class Account:
         return f"Account number: {self.account_num}\nCustomer: {self.customer.name}\nBalance: {self.balance} $\nAccount type: {self.account_type.value}\nCreation date: {self.creation_date}"
     
     def get_balance(self):
-        return f"Account balance: {self.balance} $"
+        return f"Account balance: {self.balance:.2f} $"
 
     def account_deposit(self, amount):
         self.balance += amount
 
     def account_withdraw(self, amount):
+        self.balance -= amount
+    
+    def account_transfer(self, amount):
         self.balance -= amount

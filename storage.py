@@ -193,7 +193,7 @@ class Storage:
             'receiver_account': str(transaction.receiver.account_num) if transaction.receiver else None,
             'amount': transaction.amount,
             'description': transaction.description,
-            'date': transaction.date.isoformat()
+            'date': transaction.date
         }
     
     # Helper methods to convert dictionaries to objects

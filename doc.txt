@@ -1,3 +1,13 @@
+03/12/2025 - Hanoi, VN:
+- added transfer feature
+- added validated email type
+- added checking existed account
+- added log out
+- fixed verify log in
+- fixed Logged-in User Can Create Customer
+- fixed duplicated code for login
+- fixed number type inconsistency => use float all the time
+
 29/11/2025 - Hanoi, VN:
 - initialized the menu.py class
 - doesnt have transfer fucntion yet (also log in)

@@ -30,14 +30,3 @@ class Transaction:
             f"Description: {self.description}\n"
             f"Date: {self.date}"
         )
-
-# Test
-if __name__ == "__main__":
-    cust1 = Customer("bill", "123", "test@gmail.com", "oceanPark")
-    acc1 = Account("6969", cust1, 100,"idk")
-
-    cust2 = Customer("kqa", "456", "lmao@gmail.com", "hp")
-    acc2 = Account("1234", cust2, 200, "test")
-
-    trans = Transaction("19191", acc1, acc2, 100.59, "test", "2025")
-    print(trans.show_transaction_detail())

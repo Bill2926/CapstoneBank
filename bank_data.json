@@ -2,148 +2,73 @@
   "customers": [
     {
       "name": "bill",
-      "phone": "apk",
-      "email": "test@gmail.com",
-      "address": "ocp"
-    },
-    {
-      "name": "bill",
-      "phone": "0968020906",
-      "email": "nguyenducmanh2926@gmail.com",
-      "address": "ocp2"
-    },
-    {
-      "name": "bill",
-      "phone": "0968020906",
-      "email": "nguyenducmanh2926@gmail.com",
-      "address": "ocp2"
-    },
-    {
-      "name": "bill",
-      "phone": "0968020906",
-      "email": "nguyenducmanh2926@gmail.com",
-      "address": "ocp2"
-    },
-    {
-      "name": "bill",
-      "phone": "0968020906",
-      "email": "nguyenducmanh2926@gmail.com",
-      "address": "ocp2"
+      "phone": "123",
+      "email": "t",
+      "address": "ttu"
     },
     {
       "name": "ec",
-      "phone": "123",
-      "email": "pate@pate.com",
-      "address": "canin"
-    },
-    {
-      "name": "tueminh",
-      "phone": "0909",
-      "email": "tue@mail.com",
-      "address": "ocp"
-    },
-    {
-      "name": "xuanninh",
-      "phone": "0102033",
-      "email": "vove@gmail.com",
-      "address": "ocp"
-    },
-    {
-      "name": "test",
-      "phone": "123",
-      "email": "t",
-      "address": "testing"
-    },
-    {
-      "name": "test2",
-      "phone": "123",
-      "email": "test",
-      "address": "testing"
+      "phone": "12345",
+      "email": "e",
+      "address": "306"
     }
   ],
   "accounts": [
     {
-      "account_num": "670050",
-      "customer_email": "test@gmail.com",
-      "balance": 50,
-      "account_type": "Silver",
-      "creation_date": "2025-11-28T13:25:01.178202"
-    },
-    {
-      "account_num": "501884",
-      "customer_email": "nguyenducmanh2926@gmail.com",
-      "balance": 0,
-      "account_type": "Silver",
-      "creation_date": "2025-11-28T14:10:06.592494"
-    },
-    {
-      "account_num": "812125",
-      "customer_email": "pate@pate.com",
-      "balance": 200,
-      "account_type": "Silver",
-      "creation_date": "2025-11-30T01:23:22.521680"
-    },
-    {
-      "account_num": "894052",
-      "customer_email": "tue@mail.com",
-      "balance": 0,
-      "account_type": "Silver",
-      "creation_date": "2025-11-30T01:27:41.660541"
-    },
-    {
-      "account_num": "994211",
+      "account_num": "464660",
       "customer_email": "t",
-      "balance": 99,
+      "balance": 160.5,
       "account_type": "Silver",
-      "creation_date": "2025-12-01T00:39:32.667952"
+      "creation_date": "2025-12-01T11:15:45.593623"
     },
     {
-      "account_num": "188407",
-      "customer_email": "test",
+      "account_num": "804897",
+      "customer_email": "e",
       "balance": 0,
       "account_type": "Silver",
-      "creation_date": "2025-12-01T00:48:36.386509"
-    },
-    {
-      "account_num": "969141",
-      "customer_email": "t",
-      "balance": 0,
-      "account_type": "Silver",
-      "creation_date": "2025-12-01T00:48:50.498956"
+      "creation_date": "2025-12-01T22:31:04.660451"
     }
   ],
   "transactions": [
     {
-      "transaction_id": "48645022-5cfa-460a-9781-bdcdec290498",
-      "sender_account": null,
-      "receiver_account": "994211",
-      "amount": 0,
-      "description": "Deposit",
-      "date": "2025-12-01T00:39:51.716035"
-    },
-    {
-      "transaction_id": "ccb3a6ec-0a6c-4675-b0d6-5b32e9eece1a",
-      "sender_account": null,
-      "receiver_account": "994211",
-      "amount": 0,
-      "description": "Deposit",
-      "date": "2025-12-01T00:40:10.000151"
-    },
-    {
-      "transaction_id": "a4fa5e60-17d1-43d8-8bc4-c6812a86f4ed",
-      "sender_account": null,
-      "receiver_account": "994211",
-      "amount": 100,
-      "description": "Deposit",
-      "date": "2025-12-01T00:40:14.107837"
-    },
-    {
-      "transaction_id": "a614d78a-cf41-4f9c-99b6-e67b5d67a720",
-      "sender_account": "994211",
+      "transaction_id": "cebb4322-1418-4063-9f58-d2dd43316f2e",
+      "sender_account": "464660",
       "receiver_account": null,
       "amount": 1,
       "description": "Withdrawal",
-      "date": "2025-12-01T00:41:30.900274"
+      "date": "2025-12-01 21:59:44"
+    },
+    {
+      "transaction_id": "286961e9-b29f-4fde-80bb-7e3283a23205",
+      "sender_account": "464660",
+      "receiver_account": null,
+      "amount": 200,
+      "description": "Withdrawal",
+      "date": "2023-12-01 22:07:37"
+    },
+    {
+      "transaction_id": "4152ca54-96aa-4f39-8720-a522379b4bea",
+      "sender_account": null,
+      "receiver_account": "464660",
+      "amount": 100,
+      "description": "Deposit",
+      "date": "2025-12-01 22:31:27"
+    },
+    {
+      "transaction_id": "77c3e406-203a-44b8-8a29-0c44efd8a427",
+      "sender_account": null,
+      "receiver_account": "464660",
+      "amount": 50,
+      "description": "Deposit",
+      "date": "2025-12-02 00:21:23"
+    },
+    {
+      "transaction_id": "f389891c-7ea3-4409-b88d-3888761880bd",
+      "sender_account": null,
+      "receiver_account": "464660",
+      "amount": 10.5,
+      "description": "Deposit",
+      "date": "2025-12-04 00:39:15"
     }
   ]
 }

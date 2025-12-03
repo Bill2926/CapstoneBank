@@ -47,8 +47,14 @@ class Bank:
         """
         CUSTOMER must be created before create account
         """
-        account_num = random.randint(100000, 999999)
-        new_account = Account(account_num, self.current_customer, 0, datetime.datetime.now())
+        # Recursion
+        def create_acc_num(self):
+            while True:
+                account_num = random.randint(100000, 999999)
+                if not self.find_account_by_number(account_num):
+                    return account_num
+
+        new_account = Account(create_acc_num(), self.current_customer, 0, datetime.datetime.now())
 
         # Add to the list
         self.account_list.append(new_account)
@@ -58,11 +64,18 @@ class Bank:
         print(new_account.show_account_info())
         return new_account
     
+    def find_account_by_email(self, email):
+        email = email.lower().strip()
+        for acc in self.customer_list:
+            if acc.cust.email == email:
+                return acc
+        return None
+
     def find_customer_by_email(self, email):
         email = email.lower().strip()
-        for customer in self.customer_list:
-            if customer.email == email:
-                return customer
+        for cust in self.customer_list:
+            if cust.email == email:
+                return cust
         return None
 
     def find_account_by_number(self, account_num):
@@ -95,10 +108,26 @@ class Bank:
         self.log_to_transaction(self.current_account, None, amount, "Withdrawal")
         print(f"Current balance: {self.current_account.balance} $")
     
+    def perform_transfer(self, receiver_email, amount):
+        if not isinstance(amount, (int, float)) or amount < 0:
+            print_error('Invalid amount.')
+        
+        if amount > self.current_account.balance:
+            print_error('Insufficent balance.')
+
+        self.current_account.account_transfer(amount)
+        receiver = self.find_account_by_email(receiver_email)
+        receiver.balance += amount
+        self.storage.update_account(receiver)
+        print_success('Successfully deposited.')
+        self.log_to_transaction(self.current_account, receiver, amount, "Transfer")
+        print(f"Current balance: {self.current_account.balance} $")
+    
     def log_to_transaction(self, sender, receiver, amount, description):
         transaction_id = uuid.uuid4()
         date = datetime.datetime.now()
-        new_transaction = Transaction(transaction_id, sender, receiver, amount, description, date)
+        formatted_date = date.strftime("%Y-%m-%d %H:%M:%S")
+        new_transaction = Transaction(transaction_id, sender, receiver, amount, description, formatted_date)
         self.transaction_list.append(new_transaction)
         self.storage.append_transaction(new_transaction)
         print(f"Transaction ID: {transaction_id}")
@@ -116,6 +145,6 @@ class Bank:
 
         print(
             f"Current Customer: {current_customer_name}\n"
-            f"Current Account: {current_account_num}\n"
+            f"Current Account Number: {current_account_num}\n"
             f"{current_balance}"
         )

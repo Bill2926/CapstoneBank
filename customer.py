@@ -21,10 +21,3 @@ class Customer:
     
     def show_customer_info(self):
         return f"Customer name: {self.name}\nPhone: {self.phone}\nEmail: {self.email}\nAddress: {self.address}"
-
-
-# Test
-if __name__ == "__main__":
-    test = Customer("bill", "123", "test@gmail.com", "oceanPark")
-    test.update_customer_info('NAME      ', 'BILL')
-    print(test.show_customer_info())
