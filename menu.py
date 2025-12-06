@@ -2,6 +2,7 @@
 from bank import Colors
 from account import AccountType
 from datetime import datetime, date
+from decimal import Decimal
 import os
 import re
 
@@ -14,6 +15,7 @@ banner = """
   ██████ ██   ██ ██      ███████    ██     ██████  ██   ████ ███████ 
 
                     CAPSTONE BANK @2025
+             MADE BY NGUYENDUCMANH@SWINBURNE VN
 ═════════════════════════════════════════════════════════════════════
 """
 
@@ -83,6 +85,7 @@ class Menu:
             self.clear_screen()
             print(banner)
             self.pending_msg()
+
             if self.logged_in_yet():
                 print("Enter 'logout' to proceed, else type 0 to exit.")
                 choice = input('> ').strip().lower()
@@ -98,34 +101,42 @@ class Menu:
                     self.msg = "Invalid keyword. Try again"
                     continue
             else:
-                print("Enter your email to log in (0 to go back):")
-                email = input("> ").strip()
+                while True:
+                    print("Enter your account number to log in (0 to go back):")
+                    account_num = input("> ").strip()
 
-                if email == "0":
+                    if account_num == "0":
+                        break
+
+                    if not account_num:
+                        self.print_error("Account number is empty/invalid")
+                        continue
+
+                    print("Enter your password (0 to go back):")
+                    entered_password = input('> ').strip()
+
+                    if entered_password == '0':
+                        break
+
+                    if not entered_password:
+                        self.print_error("Password is empty/invalid")
+                        continue
+
+                    account = self.bank.account_repo.login_account(account_num, entered_password)
+
+                    if not account:
+                        self.print_error("Account not existed or wrong password")
+                        continue
+
+                    self.bank.current_account = account
+                    self.bank.current_customer = account.customer
+
+                    self.print_success(f"Logged in as {account.account_num}")
+                    self.pause()
                     break
 
-                if not email or not isinstance(email, str):
-                    self.msg = "Email is empty/invalid"
-                    continue
-                
-                account = None
-
-                for acc in self.bank.account_list:
-                    if acc.customer.email == email:
-                        account = acc
-                        # Will add multiple accounts on 1 email
-
-                if not account:
-                    self.msg = "Account is not existed!"
-                    continue
-
-                self.bank.current_account = account
-                self.bank.current_customer = account.customer
-                
-                self.print_success(f"Logged in as {account.account_num}")
-
-                self.pause()
-                break
+                if self.bank.current_account is not None:
+                    break
 
     def create_cust_acc_menu(self):
         while True:
@@ -197,18 +208,6 @@ class Menu:
 
             if choice == "a":
                 while True:
-                    has_account = False
-                    if self.bank.current_customer:  # Check if someone is logged in
-                        for acc in self.bank.account_list:
-                            if acc.customer == self.bank.current_customer:
-                                has_account = True
-                                break
-            
-                    if has_account:
-                        self.print_warning("Customer already has an account!")
-                        self.pause()
-                        break  # Exit to main menu
-
                     self.print_warning("Email must match an existing customer!")
                     print('Please enter your email (or type 0 to go back): ')
                     email = input("> ").strip()
@@ -223,14 +222,22 @@ class Menu:
                         continue
                     
                     # Check if customer exists
-                    customer = self.bank.find_customer_by_email(email)
+                    customer = self.bank.customer_repo.get_by_email(email)
                     if not customer:
                         self.print_error("Customer not found! Please create a customer first.")
                         continue
+
+                    while True:
+                        print("Please enter your password (must be 8 characters minimum):")
+                        password = input('> ').strip()
+                        if len(password) < 8:
+                            self.print_error("Password too weak. Must be 8 characters")
+                            continue
+                        break
                     
                     # Create account
                     try:
-                        self.bank.create_account()
+                        self.bank.create_account(customer, password)
                         self.pause()
                         break
                     except Exception as e:
@@ -257,12 +264,16 @@ class Menu:
                 continue
 
             try:
-                amount = float(amount)
+                amount = Decimal(amount)
                 if amount < 0:
                     self.msg = "Invalid amount, try again"
                     continue
+                print("Enter description (enter to skip):")
+                description = input("> ").strip()
+                if not description:
+                    description = None
 
-                self.bank.perform_deposit(amount)
+                self.bank.perform_deposit(amount, description)
             except Exception as e:
                 self.print_error(f"Error: {e}")
 
@@ -287,15 +298,19 @@ class Menu:
                 continue
 
             try:
-                amount = float(amount)
+                amount = Decimal(amount)
                 if amount < 0:
                     self.msg = "Invalid amount, try again"
                     continue
                 if amount > self.bank.current_account.balance:
                     self.msg = 'Insufficent balance.'
                     continue
+                print("Enter description (enter to skip):")
+                description = input("> ").strip()
+                if not description:
+                    description = None
 
-                self.bank.perform_withdraw(amount)
+                self.bank.perform_withdraw(amount, description)
             except Exception as e:
                 self.print_error(f"Error: {e}")
 
@@ -314,36 +329,29 @@ class Menu:
             self.bank.current_account.get_balance()
             
             # Get receiver email
-            print("\nEnter receiver's email (0 to Exit):")
-            receiver_email = input("> ").strip()
+            print("\nEnter receiver's account number (0 to Exit):")
+            receiver_num = input("> ").strip()
             
-            if receiver_email == "0":
+            if receiver_num == "0":
                 break
             
             # Validate email is not empty
-            if not receiver_email:
-                self.msg = "Email cannot be empty."
+            if not receiver_num:
+                self.msg = "Receiver account number cannot be empty."
                 continue
             
             # Check if trying to transfer to self
-            if receiver_email.lower() == self.bank.current_customer.email.lower():
+            if receiver_num.lower() == self.bank.current_account.account_num.lower():
                 self.msg = "You cannot transfer to yourself."
                 continue
             
-            # Find receiver account
-            receiver_account = None
-            for acc in self.bank.account_list:
-                if acc.customer.email == receiver_email.lower():
-                    receiver_account = acc
-                    break
-            
-            if not receiver_account:
-                self.msg = "Receiver account not found."
-                continue
-            
             # Display receiver info
-            print(f"\n{Colors.CYAN}Receiver: {receiver_account.customer.name}{Colors.RESET}")
-            print(f"{Colors.CYAN}Account Number: {receiver_account.account_num}{Colors.RESET}")
+            receiver_acc = self.bank.account_repo.get_by_acc_num(receiver_num)
+            if not receiver_acc:
+                self.msg = "Receiver account number not found."
+                continue
+            print(f"\n{Colors.CYAN}Receiver: {receiver_acc.customer.name}{Colors.RESET}")
+            print(f"{Colors.CYAN}Account Number: {receiver_acc.account_num}{Colors.RESET}")
             
             # Get transfer amount
             print("\nEnter amount to transfer (0 to cancel):")
@@ -358,7 +366,7 @@ class Menu:
                 continue
             
             try:
-                amount = float(amount)  # Use float to allow decimals
+                amount = Decimal(amount)  # Use float to allow decimals
                 
                 if amount <= 0:
                     self.msg = "Amount must be greater than 0."
@@ -367,9 +375,14 @@ class Menu:
                 if amount > self.bank.current_account.balance:
                     self.msg = "Insufficient balance."
                     continue
+
+                print("Enter description (enter to skip):")
+                description = input("> ").strip()
+                if not description:
+                    description = None
                 
                 # Confirm transfer
-                print(f"\n{Colors.YELLOW}Confirm transfer of ${amount:.2f} to {receiver_account.customer.name}?{Colors.RESET}")
+                print(f"\n{Colors.YELLOW}Confirm transfer of ${amount:.2f} to {receiver_acc.customer.name}?{Colors.RESET}")
                 print("Type 'yes' to confirm or anything else to cancel:")
                 confirmation = input("> ").strip().lower()
                 
@@ -379,7 +392,7 @@ class Menu:
                     break
                 
                 # Perform transfer
-                self.bank.perform_transfer(receiver_account, amount)
+                self.bank.perform_transfer(receiver_acc, amount, description)
                 
             except ValueError:
                 self.msg = "Please enter a valid number."
@@ -398,24 +411,29 @@ class Menu:
             self.print_warning("You must log in first.")
             self.pause()
             return
-
-        match_trans = []
-        current_date = datetime.now()  # Use datetime, not date
-
-        for trans in self.bank.transaction_list:
-            if trans.sender == self.bank.current_account or trans.receiver == self.bank.current_account:
-                # Calculate days difference
-                days_diff = (current_date - trans.date).days
-                if days_diff <= 7:  # Last 7 days
-                    match_trans.append(trans)
         
-        if not match_trans:
-            self.print_warning("No transactions found in the last 7 days.")
+        while True:
+            print("Type in interval (0 to exit):")
+            interval = input("> ").strip().lower()
+            try: 
+                interval = int(interval)
+                break
+            except:
+                self.print_error("Invalid input, please try again.")
+                continue
+
+        acc_statements = self.bank.transaction_repo.get_trans_for_interval(
+            self.bank.current_account.account_num,
+            interval
+        )
+        
+        if not acc_statements:
+            self.print_warning(f"No transactions found in the last {str(interval)} days.")
         else:
-            self.print_success("All your transactions in the previous 7 days will be displayed.\n")
-            for mt in match_trans:
+            self.print_success(f"All your transactions in the previous {str(interval)} days will be displayed.\n")
+            for acc_st in acc_statements:
                 print("=" * 20)
-                print(mt.show_transaction_detail())
+                print(acc_st.show_transaction_detail())
                 print("=" * 20 + "\n")
         
         self.pause()

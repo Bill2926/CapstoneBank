@@ -7,7 +7,7 @@ os.system('')  # This enables ANSI colors in Windows CMD
 
 def main():
     bank = Bank()
-    bank.load_data()
+    # bank.load_data()
     menu = Menu(bank)
     menu.run()
 

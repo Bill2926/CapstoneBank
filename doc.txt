@@ -1,3 +1,12 @@
+06/12/2025 - Hanoi, VN:
+- implemented MySQL (only added the current fields and relationships):
++ set up mysql using xampp
++ set up connection and cursor on db.py
++ set up mariadb cmd
++ set up bcrypt
++ remove the old JSON methods
+- added password (hashing using bcrypt)
+
 03/12/2025 - Hanoi, VN:
 - added transfer feature
 - added validated email type
