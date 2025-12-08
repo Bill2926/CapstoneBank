@@ -41,6 +41,11 @@ class CustomerRepo:
         self.db.cursor.execute("SELECT * FROM customer WHERE email = %s", (email,))
         row = self.db.cursor.fetchone() # It retrieves one row from the results of the most recent SQL query.
         return self._row_to_customer(row)
+
+    def get_by_phone_num(self, phonenum: str):
+        self.db.cursor.execute("SELECT * FROM customer WHERE phone = %s", (phonenum,))
+        row = self.db.cursor.fetchone()
+        return self._row_to_customer(row)
     
     def get_all(self):
         self.db.cursor.execute("SELECT * FROM customer")

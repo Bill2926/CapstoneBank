@@ -1,3 +1,14 @@
+08/12/2025 - Hanoi, VN:
+- implemented Tkinter for GUI:
++ added login - hello screen
++ added create acc/cust and email/phone validation for cust
+that avoid duplicated
++ added logout and exit program fucntion
++ will added the rest
+- remove uneccessary of forcing current_customer to existed
+to create account
+- still keep menu.py for legacy
+
 06/12/2025 - Hanoi, VN:
 - implemented MySQL (only added the current fields and relationships):
 + set up mysql using xampp

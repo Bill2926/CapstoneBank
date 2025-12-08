@@ -38,13 +38,24 @@ class Bank:
 
     def create_customer(self, name, phone, email, address):
         if all(isinstance(arg, str) for arg in [name, phone, email, address]):
+
+            emailExisted = self.customer_repo.get_by_email(email)
+            phoneExisted = self.customer_repo.get_by_phone_num(phone)
+
+            if emailExisted:
+                raise ValueError("This email is already registered.")
+
+            if phoneExisted:
+                raise ValueError("This phone number is already registered.")
+
             new_customer = Customer(name, phone, email, address)
             self.customer_repo.insert_cust(new_customer)
-            current_cust = self.customer_repo.get_by_email(email)
+
             print_success(f"Successfully created customer {new_customer.name}")
-            self.current_customer = current_cust
+            return new_customer   # optional but useful later
         else:
             raise TypeError("Some fields are invalid.")
+
     
     def create_account(self, customer, password):
         """
@@ -60,22 +71,7 @@ class Bank:
         self.account_repo.insert_account(new_account)
         self.current_account = new_account
         print_success(f"Successfully created account.")
-        print(new_account.show_account_info())
         return new_account
-    
-    def find_account_by_email(self, email):
-        email = email.lower().strip()
-        for acc in self.customer_list:
-            if acc.cust.email == email:
-                return acc
-        return None
-
-    def find_customer_by_email(self, email):
-        email = email.lower().strip()
-        for cust in self.customer_list:
-            if cust.email == email:
-                return cust
-        return None
 
     def find_account_by_number(self, account_num):
         """Find account by account number"""
@@ -150,4 +146,5 @@ class Bank:
         self.db.cursor.execute(f"SELECT balance FROM account WHERE account_num = {self.current_account.account_num}")
         row = self.db.cursor.fetchone()
         account_balance = row["balance"]
-        print(f"Current Balance: {account_balance} $")
+        # print(f"Current Balance: {account_balance} $")
+        return account_balance

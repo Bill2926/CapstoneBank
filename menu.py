@@ -1,4 +1,3 @@
-# menu.py
 from bank import Colors
 from account import AccountType
 from datetime import datetime, date
