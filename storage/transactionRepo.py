@@ -6,8 +6,8 @@ from .accountRepo import AccountRepo
 from datetime import datetime, timedelta, date
 
 class TransactionRepo:
-    def __init__(self):
-        self.db = DB()
+    def __init__(self, db):
+        self.db = db
         self.account_repo = AccountRepo()
 
     def _row_to_transaction(self, row):

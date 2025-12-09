@@ -5,8 +5,8 @@ from database.db import DB # Import from other folder
 from customer import Customer
 
 class CustomerRepo:
-    def __init__(self):
-        self.db = DB()
+    def __init__(self, db):
+        self.db = db
 
     def _row_to_customer(self, row):
         if not row:

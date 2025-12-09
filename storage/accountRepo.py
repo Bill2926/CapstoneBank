@@ -4,8 +4,8 @@ from .customerRepo import CustomerRepo
 import bcrypt
 
 class AccountRepo:
-    def __init__(self):
-        self.db = DB()
+    def __init__(self, db):
+        self.db = db
         self.customer_repo = CustomerRepo()
 
     def _row_to_account(self, row):
@@ -71,12 +71,3 @@ class AccountRepo:
         if result:
             return self._row_to_account(row)
         else: return None
-    
-    def change_balance(self, type, account, amount):
-        operation = None
-        if type == "add":
-            operation = "+"
-        else: operation = "-"
-
-        self.db.cursor.execute(f"UPDATE account SET balance = balance {operation} {amount} WHERE account_num = {account.account_num}")
-        self.db.commit_query()

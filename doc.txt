@@ -1,3 +1,12 @@
+10/12/2025 - Hanoi, VN:
+- added deposit screen
+- added withdraw screen
+- add turn back button
+- added transfer screen
+- added account_statement screen
+- fixed to have a single db connection on Bank class
+calling different db connections will make the data inconsistent. (Best thing I've learnt today)
+
 08/12/2025 - Hanoi, VN:
 - implemented Tkinter for GUI:
 + added login - hello screen
