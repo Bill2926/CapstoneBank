@@ -6,7 +6,7 @@ import bcrypt
 class AccountRepo:
     def __init__(self, db):
         self.db = db
-        self.customer_repo = CustomerRepo()
+        self.customer_repo = CustomerRepo(db)
 
     def _row_to_account(self, row):
         if not row:

@@ -8,7 +8,7 @@ from datetime import datetime, timedelta, date
 class TransactionRepo:
     def __init__(self, db):
         self.db = db
-        self.account_repo = AccountRepo()
+        self.account_repo = AccountRepo(db)
 
     def _row_to_transaction(self, row):
         if not row:
